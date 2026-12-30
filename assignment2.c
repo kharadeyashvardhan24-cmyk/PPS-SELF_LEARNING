@@ -1,27 +1,30 @@
 #include <stdio.h>
-
 int main() {
-    FILE *fp;
-    char text[100];
-
-    fp = fopen("data.txt", "w");
-    if (fp == NULL) {
-        printf("Error opening file!\n");
+    int rollNo;
+    char name[50];
+    /* STEP 1: WRITE DATA TO A FILE */
+    FILE *file = fopen("student.txt", "w");
+    if (file == NULL) {
+        printf("Error opening file for writing!\n");
         return 1;
     }
-    fprintf(fp, "Hello, this is my PPS file handling program.\n");
-    fclose(fp);
-
-    fp = fopen("data.txt", "r");
-    if (fp == NULL) {
-        printf("Error opening file!\n");
+    printf("Enter Roll Number: ");
+    scanf("%d", &rollNo);
+    printf("Enter Name: ");
+    scanf("%49s", name);
+    fprintf(file, "Roll Number: %d\nName: %s\n", rollNo, name);
+    fclose(file);
+    printf("Data successfully written to 'student.txt'!\n\n");
+    /* STEP 2: READ DATA BACK FROM THE FILE */
+    file = fopen("student.txt", "r");
+    if (file == NULL) {
+        printf("Error opening file for reading!\n");
         return 1;
     }
-    printf("File content:\n");
-    while (fgets(text, sizeof(text), fp) != NULL) {
-        printf("%s", text);
+    printf("--- Reading from student.txt ---\n");
+    char buffer[100];
+    while (fgets(buffer, sizeof(buffer), file) != NULL) {
+        printf("%s", buffer);
     }
-    fclose(fp);
-
+    fclose(file);
     return 0;
-}
